@@ -20,17 +20,17 @@ ICONS_DIR = ROOT / "icons"
 ASCII_PATH = ROOT / "cards" / "ascii-pfp.svg"
 PFP_PATH = ROOT / "assets" / "pfp.jpg"
 
-# User Palette: Deep Navy (#003049), Warm Cream (#FDF0D5), Crimson (#C1121F / #E63946), Steel/Aqua (#669BBC / #A8DADC)
+# Exact 5-color palette: ["#780000","#c1121f","#fdf0d5","#003049","#669bbc"]
 BG = "#003049"
-SURFACE = "#083a55"
-BORDER = "#1c5575"
-INK = "#FDF0D5"
-INK_SOFT = "#F1FAEE"
-MUTED = "#A8DADC"
-CYAN = "#669BBC"
-VIOLET = "#E63946"
-ROSE = "#C1121F"
-AMBER = "#FDF0D5"
+SURFACE = "#002235"
+BORDER = "#669bbc"
+INK = "#fdf0d5"
+INK_SOFT = "#fdf0d5"
+MUTED = "#669bbc"
+CYAN = "#669bbc"
+VIOLET = "#c1121f"
+ROSE = "#780000"
+AMBER = "#fdf0d5"
 
 W = 880
 BOTTOM = 12
@@ -142,10 +142,10 @@ def render_hero(data: dict) -> str:
 
     <!-- Right Terminal ASCII Portrait (1:1 aspect ratio, zero squishing) -->
     <g transform="translate(514, 18)"><g class="r" style="animation-delay:0.2s">
-      <rect width="344" height="276" rx="12" fill="#001d2d" stroke="{BORDER}" stroke-width="1.2"/>
-      <circle cx="18" cy="15" r="4" fill="#E63946"/>
-      <circle cx="32" cy="15" r="4" fill="#FDF0D5"/>
-      <circle cx="46" cy="15" r="4" fill="#669BBC"/>
+      <rect width="344" height="276" rx="12" fill="#002235" stroke="{BORDER}" stroke-width="1"/>
+      <circle cx="18" cy="15" r="4" fill="#c1121f"/>
+      <circle cx="32" cy="15" r="4" fill="#fdf0d5"/>
+      <circle cx="46" cy="15" r="4" fill="#669bbc"/>
       <text x="172" y="18" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{MUTED}">pfp.jpg --ascii</text>
       <line x1="0" y1="28" x2="344" y2="28" stroke="{BORDER}" stroke-width="1"/>
       <g transform="translate(26, 36)">
@@ -200,7 +200,7 @@ def render_activity(data: dict) -> str:
         bh = max(5, int((m["count"] / max_c) * max_bh))
         x = bx0 + i * (bw + bgap)
         y = base_y - bh
-        col = "#E63946" if m["count"] == max_c else "#457B9D"
+        col = "#c1121f" if m["count"] == max_c else "#669bbc"
         delay = 0.25 + i * 0.04
         bars.append(
             f'<rect class="g" style="animation-delay:{delay:.2f}s" x="{x}" y="{y}" width="{bw}" height="{bh}" rx="4" fill="{col}"/>'
@@ -230,7 +230,7 @@ def render_heatmap(data: dict) -> str:
     h = 186
     days = data.get("days", [])
     total = data.get("total", 0)
-    shades = ["#07334b", "#457B9D", "#669BBC", "#A8DADC", "#E63946"]
+    shades = ["#002235", "#669bbc", "#fdf0d5", "#c1121f", "#780000"]
 
     start_pad = 0
     if days:
