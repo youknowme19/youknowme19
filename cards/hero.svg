@@ -45,7 +45,7 @@
       <text x="34" y="226" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="13.5" fill="#7c88a1">doctors, and featherweight offline AI applications.</text>
     </g>
 
-    <g class="r" style="animation-delay:0.38s" transform="translate(34, 250)">
+    <g transform="translate(34, 250)"><g class="r" style="animation-delay:0.38s">
       <rect x="0" y="0" width="150" height="32" rx="8" fill="#111624" stroke="#1f273b"/>
       <text x="14" y="20" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#22d3ee">⚡ 999 commits/yr</text>
 
@@ -54,10 +54,10 @@
 
       <rect x="312" y="0" width="146" height="32" rx="8" fill="#111624" stroke="#1f273b"/>
       <text x="326" y="20" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#facc15">LC: sandy191020</text>
-    </g>
+    </g></g>
 
     <!-- Right Terminal ASCII Portrait (1:1 aspect ratio, zero squishing) -->
-    <g class="r" style="animation-delay:0.2s" transform="translate(514, 18)">
+    <g transform="translate(514, 18)"><g class="r" style="animation-delay:0.2s">
       <rect width="344" height="276" rx="12" fill="#05070d" stroke="#1f273b" stroke-width="1.2"/>
       <circle cx="18" cy="15" r="4" fill="#f43f5e"/>
       <circle cx="32" cy="15" r="4" fill="#facc15"/>
@@ -134,5 +134,5 @@
 <rect x="0" y="198.5" width="5" height="7.5" fill="#22d3ee" opacity="0"><set attributeName="opacity" to="1" begin="3.215s" end="3.362s"/><animate attributeName="x" from="0" to="145.8" begin="3.215s" dur="0.146s" fill="freeze"/></rect>
 
       </g>
-    </g>
+    </g></g>
     </svg>

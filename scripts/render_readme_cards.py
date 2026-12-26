@@ -129,7 +129,7 @@ def render_hero(data: dict) -> str:
       <text x="34" y="226" font-family="{SANS}" font-size="13.5" fill="{MUTED}">doctors, and featherweight offline AI applications.</text>
     </g>
 
-    <g class="r" style="animation-delay:0.38s" transform="translate(34, 250)">
+    <g transform="translate(34, 250)"><g class="r" style="animation-delay:0.38s">
       <rect x="0" y="0" width="150" height="32" rx="8" fill="{SURFACE}" stroke="{BORDER}"/>
       <text x="14" y="20" font-family="{MONO}" font-size="11.5" fill="{CYAN}">⚡ {total} commits/yr</text>
 
@@ -138,10 +138,10 @@ def render_hero(data: dict) -> str:
 
       <rect x="312" y="0" width="146" height="32" rx="8" fill="{SURFACE}" stroke="{BORDER}"/>
       <text x="326" y="20" font-family="{MONO}" font-size="11.5" fill="{AMBER}">LC: sandy191020</text>
-    </g>
+    </g></g>
 
     <!-- Right Terminal ASCII Portrait (1:1 aspect ratio, zero squishing) -->
-    <g class="r" style="animation-delay:0.2s" transform="translate(514, 18)">
+    <g transform="translate(514, 18)"><g class="r" style="animation-delay:0.2s">
       <rect width="344" height="276" rx="12" fill="#05070d" stroke="{BORDER}" stroke-width="1.2"/>
       <circle cx="18" cy="15" r="4" fill="{ROSE}"/>
       <circle cx="32" cy="15" r="4" fill="{AMBER}"/>
@@ -151,7 +151,7 @@ def render_hero(data: dict) -> str:
       <g transform="translate(26, 36)">
         {ascii_inner}
       </g>
-    </g>
+    </g></g>
     """
     return wrap_svg(W, h, body, ["serif", "serif-i", "sans", "sans-b", "mono"], "Sandeep — Systems & AI Engineer")
 
@@ -170,12 +170,12 @@ def render_projects() -> str:
         y = 58 + i * 40
         delay = 0.2 + i * 0.08
         rows.append(
-            f'<g class="r" style="animation-delay:{delay:.2f}s" transform="translate(24, {y})">'
+            f'<g transform="translate(24, {y})"><g class="r" style="animation-delay:{delay:.2f}s">'
             f'<rect x="0" y="6" width="4" height="24" rx="2" fill="{col}"/>'
             f'<text x="14" y="16" font-family="{SANS}" font-size="13.5" font-weight="600" fill="{INK}">{escape(name)}</text>'
             f'<text x="386" y="16" text-anchor="end" font-family="{MONO}" font-size="10" fill="{col}">{escape(stack)}</text>'
             f'<text x="14" y="32" font-family="{SANS}" font-size="11.5" fill="{MUTED}">{escape(desc)}</text>'
-            f'</g>'
+            f'</g></g>'
         )
     body = f"""
     <rect width="{w:.1f}" height="{h}" rx="14" fill="{BG}" stroke="{BORDER}" stroke-width="1.2"/>
@@ -212,7 +212,7 @@ def render_activity(data: dict) -> str:
     <text x="24" y="34" font-family="{MONO}" font-size="11.5" letter-spacing="1.2" fill="{MUTED}">12-MONTH VELOCITY</text>
     {''.join(bars)}
     <line x1="24" y1="166" x2="{w - 24:.1f}" y2="166" stroke="{BORDER}" stroke-width="1"/>
-    <g class="r" style="animation-delay:0.45s" transform="translate(24, 184)">
+    <g transform="translate(24, 184)"><g class="r" style="animation-delay:0.45s">
       <text x="0" y="0" font-family="{MONO}" font-size="10" fill="{MUTED}">STREAK</text>
       <text x="0" y="20" font-family="{SANS}" font-size="16" font-weight="600" fill="{INK}">{cur_streak}d</text>
 
@@ -221,7 +221,7 @@ def render_activity(data: dict) -> str:
 
       <text x="235" y="0" font-family="{MONO}" font-size="10" fill="{MUTED}">BUSIEST DAY</text>
       <text x="235" y="20" font-family="{SANS}" font-size="16" font-weight="600" fill="{VIOLET}">{best.get("count", 0)} commits</text>
-    </g>
+    </g></g>
     """
     return wrap_svg(w, h, body, ["sans", "sans-b", "mono"], "Activity & Streaks", left=6)
 
