@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates assets/hero-card.svg with the user's embedded base64 PFP."""
+"""Generates a vibrant, MetaMask-style low-poly animated Hero SVG with embedded PFP."""
 
 from __future__ import annotations
 
@@ -15,47 +15,36 @@ def main() -> None:
     b64 = base64.b64encode(PFP_PATH.read_bytes()).decode("ascii")
     svg = '''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 360" width="100%" height="100%">
   <defs>
-    <linearGradient id="hero-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#05060a"/>
-      <stop offset="55%" stop-color="#090b12"/>
-      <stop offset="100%" stop-color="#040508"/>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070815"/>
+      <stop offset="50%" stop-color="#0d1025"/>
+      <stop offset="100%" stop-color="#130a24"/>
     </linearGradient>
 
-    <radialGradient id="glow-left" cx="16%" cy="50%" r="42%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.16"/>
-      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="glow-right" cx="85%" cy="22%" r="48%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="title-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
 
     <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="50%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#a855f7"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
     </linearGradient>
 
-    <linearGradient id="bottom-bar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#22d3ee" stop-opacity="0.65"/>
-      <stop offset="70%" stop-color="#6366f1" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
-    </linearGradient>
-
-    <pattern id="bp-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.022" stroke-width="0.8"/>
-      <circle cx="36" cy="36" r="0.8" fill="#ffffff" fill-opacity="0.05"/>
-    </pattern>
+    <radialGradient id="aura" cx="16%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
 
     <clipPath id="pfp-clip">
-      <circle cx="165" cy="162" r="88"/>
+      <circle cx="165" cy="175" r="90"/>
     </clipPath>
 
-    <filter id="neon-blur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -64,102 +53,83 @@ def main() -> None:
   </defs>
 
   <style>
-    .cmd { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 13px; fill: #22d3ee; letter-spacing: 0.06em; }
-    .name { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif; font-size: 58px; font-weight: 800; fill: #ffffff; letter-spacing: 0.14em; }
-    .role { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 13.5px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.18em; }
-    .bio { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 15px; fill: #d4d4d8; }
-    .card-k { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 10px; fill: #71717a; letter-spacing: 0.14em; }
-    .card-v { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; fill: #f4f4f5; }
-    .status-txt { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 10.5px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.1em; }
-    .micro { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 9.5px; fill: #52525b; letter-spacing: 0.12em; }
+    .cmd { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 14px; font-weight: 600; fill: #22d3ee; letter-spacing: 0.06em; }
+    .name { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; font-size: 64px; font-weight: 900; fill: url(#title-grad); letter-spacing: 0.12em; }
+    .sub { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 14px; font-weight: 700; fill: #e2e8f0; letter-spacing: 0.16em; }
+    .bio { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-size: 15.5px; fill: #cbd5e1; }
+    .tag { font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: #f8fafc; }
+    .poly { stroke: rgba(255,255,255,0.22); stroke-width: 1; }
   </style>
 
-  <!-- Base Layers -->
-  <rect width="1200" height="360" rx="16" fill="url(#hero-bg)"/>
-  <rect width="1200" height="360" rx="16" fill="url(#glow-left)"/>
-  <rect width="1200" height="360" rx="16" fill="url(#glow-right)"/>
-  <rect width="1200" height="360" rx="16" fill="url(#bp-grid)"/>
-  <rect x="1" y="1" width="1198" height="358" rx="15" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.2"/>
+  <!-- Background -->
+  <rect width="1200" height="360" rx="18" fill="url(#bg-grad)"/>
+  <rect width="1200" height="360" rx="18" fill="url(#aura)"/>
+  <rect x="1.5" y="1.5" width="1197" height="357" rx="17" fill="none" stroke="url(#ring-grad)" stroke-opacity="0.45" stroke-width="1.5"/>
 
-  <!-- Bottom Accent Beam -->
-  <line x1="120" y1="358.5" x2="1080" y2="358.5" stroke="url(#bottom-bar)" stroke-width="2"/>
-
-  <!-- Corner Tactical Markers -->
-  <g opacity="0.55">
-    <path d="M 22 28 L 22 18 L 32 18" fill="none" stroke="#22d3ee" stroke-width="1.2"/>
-    <path d="M 1178 28 L 1178 18 L 1168 18" fill="none" stroke="#6366f1" stroke-width="1.2"/>
-    <path d="M 22 332 L 22 342 L 32 342" fill="none" stroke="#6366f1" stroke-width="1.2"/>
-    <path d="M 1178 332 L 1178 342 L 1168 342" fill="none" stroke="#22d3ee" stroke-width="1.2"/>
-    <text x="42" y="25" class="micro">NOIR // SYS.019</text>
-    <text x="1030" y="25" class="micro">GITHUB // @YOUKNOWME19</text>
+  <!-- Vibrant MetaMask-Style Low-Poly Geometric Fox/Mask Mesh on Right -->
+  <g transform="translate(880, 32)" opacity="0.92">
+    <animateTransform attributeName="transform" type="translate" values="880,32; 880,24; 880,32" dur="5s" repeatCount="indefinite"/>
+    <!-- Left Ear -->
+    <polygon points="45,20 95,85 25,105" fill="#f43f5e" class="poly"/>
+    <polygon points="45,20 120,65 95,85" fill="#e11d48" class="poly"/>
+    <!-- Right Ear -->
+    <polygon points="245,20 195,85 265,105" fill="#f43f5e" class="poly"/>
+    <polygon points="245,20 170,65 195,85" fill="#e11d48" class="poly"/>
+    <!-- Crown & Forehead -->
+    <polygon points="95,85 145,55 120,65" fill="#a855f7" class="poly"/>
+    <polygon points="195,85 145,55 170,65" fill="#9333ea" class="poly"/>
+    <polygon points="95,85 145,125 145,55" fill="#6366f1" class="poly"/>
+    <polygon points="195,85 145,125 145,55" fill="#4f46e5" class="poly"/>
+    <!-- Cheeks -->
+    <polygon points="25,105 95,85 65,165" fill="#fb7185" class="poly"/>
+    <polygon points="265,105 195,85 225,165" fill="#fb7185" class="poly"/>
+    <polygon points="95,85 145,125 65,165" fill="#818cf8" class="poly"/>
+    <polygon points="195,85 145,125 225,165" fill="#6366f1" class="poly"/>
+    <!-- Muzzle & Snout -->
+    <polygon points="65,165 145,125 145,205" fill="#22d3ee" class="poly">
+      <animate attributeName="fill-opacity" values="1;0.78;1" dur="3.2s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="225,165 145,125 145,205" fill="#06b6d4" class="poly"/>
+    <polygon points="65,165 145,205 105,245" fill="#38bdf8" class="poly"/>
+    <polygon points="225,165 145,205 185,245" fill="#0284c7" class="poly"/>
+    <polygon points="105,245 145,205 145,265" fill="#facc15" class="poly"/>
+    <polygon points="185,245 145,205 145,265" fill="#eab308" class="poly"/>
+    <!-- Glowing Eyes -->
+    <polygon points="88,128 118,136 98,148" fill="#ffffff" filter="url(#glow)"/>
+    <polygon points="202,128 172,136 192,148" fill="#ffffff" filter="url(#glow)"/>
   </g>
 
-  <!-- PFP Frame & Embedded Avatar -->
+  <!-- Animated PFP with Neon Rotating Rings -->
   <g>
-    <!-- Outer Rotating Cyber Ring -->
-    <circle cx="165" cy="162" r="102" fill="none" stroke="url(#ring-grad)" stroke-width="1.5" stroke-dasharray="18 10 4 10" opacity="0.75">
-      <animateTransform attributeName="transform" type="rotate" from="0 165 162" to="360 165 162" dur="24s" repeatCount="indefinite"/>
+    <circle cx="165" cy="175" r="106" fill="none" stroke="url(#ring-grad)" stroke-width="2" stroke-dasharray="22 10 6 10">
+      <animateTransform attributeName="transform" type="rotate" from="0 165 175" to="360 165 175" dur="16s" repeatCount="indefinite"/>
     </circle>
-    <!-- Inner Solid Glow Ring -->
-    <circle cx="165" cy="162" r="92" fill="#090b12" stroke="url(#ring-grad)" stroke-width="2.5" filter="url(#neon-blur)"/>
-    <!-- Real GitHub PFP -->
-    <image href="data:image/jpeg;base64,__B64__" x="77" y="74" width="176" height="176" preserveAspectRatio="xMidYMid slice" clip-path="url(#pfp-clip)"/>
-    <!-- Subtle inner vignette border -->
-    <circle cx="165" cy="162" r="88" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+    <circle cx="165" cy="175" r="95" fill="none" stroke="#22d3ee" stroke-width="3" filter="url(#glow)"/>
+    <image href="data:image/jpeg;base64,__B64__" x="75" y="85" width="180" height="180" preserveAspectRatio="xMidYMid slice" clip-path="url(#pfp-clip)"/>
   </g>
 
-  <!-- Online Status Pill under PFP -->
-  <g transform="translate(65, 282)">
-    <rect width="200" height="28" rx="14" fill="#0f111a" stroke="#27272a" stroke-width="1"/>
-    <circle cx="18" cy="14" r="4" fill="#10b981" filter="url(#neon-blur)">
-      <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <text x="30" y="18" class="status-txt">ONLINE // SHIPPING</text>
-  </g>
-
-  <!-- Right Side Identity & Telemetry -->
-  <g transform="translate(320, 68)">
-    <!-- Terminal Prompt -->
-    <text x="0" y="0" class="cmd">~/youknowme19 $ whoami --noir</text>
-    <rect x="262" y="-12" width="8" height="15" fill="#22d3ee">
-      <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+  <!-- Identity & Vibrant Tags -->
+  <g transform="translate(310, 74)">
+    <text x="0" y="0" class="cmd">~/youknowme19 $ ./launch_profile.sh --mode=vibrant</text>
+    <rect x="445" y="-13" width="9" height="16" fill="#f43f5e">
+      <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
     </rect>
 
-    <!-- Main Name -->
-    <text x="-2" y="64" class="name">SANDEEP</text>
+    <text x="-2" y="72" class="name" filter="url(#glow)">SANDEEP</text>
+    <text x="2" y="108" class="sub">AI SYSTEMS  •  LLVM COMPILERS  •  NEURO-SYMBOLIC SECURITY</text>
+    <text x="2" y="142" class="bio">Building high-speed developer tools, GNN fuzzers &amp; on-device AI apps.</text>
 
-    <!-- Role Line -->
-    <text x="2" y="96" class="role">AI SYSTEMS  •  PROGRAM ANALYSIS  •  FULL-STACK</text>
+    <!-- Vibrant Gradient Pills -->
+    <g transform="translate(0, 174)">
+      <rect x="0" y="0" width="168" height="34" rx="17" fill="#1e1b4b" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="20" y="21" class="tag">⚡ 43+ REPOSITORIES</text>
 
-    <!-- Short Punchy Bio -->
-    <text x="2" y="132" class="bio">Engineering neuro-symbolic fuzzers, compiler optimizers, and on-device AI apps.</text>
+      <rect x="182" y="0" width="186" height="34" rx="17" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.5"/>
+      <text x="202" y="21" class="tag">🧠 GNN + ANGR + Z3</text>
 
-    <!-- 3 Telemetry Cards -->
-    <g transform="translate(0, 162)">
-      <rect x="0" y="0" width="250" height="66" rx="10" fill="#0d0f17" stroke="#27272a" stroke-width="1"/>
-      <text x="16" y="23" class="card-k">RESEARCH &amp; AI</text>
-      <text x="16" y="46" class="card-v">GNNs • Z3 • angr • LLVM</text>
-
-      <rect x="268" y="0" width="250" height="66" rx="10" fill="#0d0f17" stroke="#27272a" stroke-width="1"/>
-      <text x="284" y="23" class="card-k">CORE STACK</text>
-      <text x="284" y="46" class="card-v">Python • C++ • TypeScript</text>
-
-      <rect x="536" y="0" width="250" height="66" rx="10" fill="#0d0f17" stroke="#27272a" stroke-width="1"/>
-      <text x="552" y="23" class="card-k">COMPETITIVE</text>
-      <text x="552" y="46" class="card-v">43+ Repos • LC: sandy191020</text>
+      <rect x="382" y="0" width="184" height="34" rx="17" fill="#1e1b4b" stroke="#f43f5e" stroke-width="1.5"/>
+      <text x="402" y="21" class="tag">🕹️ 60FPS ARCADE LIVE</text>
     </g>
-  </g>
-
-  <!-- Subtle Right Corner Graph Decoration -->
-  <g transform="translate(1030, 56)" opacity="0.35">
-    <line x1="20" y1="20" x2="75" y2="5" stroke="#6366f1" stroke-width="1"/>
-    <line x1="75" y1="5" x2="115" y2="42" stroke="#22d3ee" stroke-width="1"/>
-    <line x1="20" y1="20" x2="60" y2="62" stroke="#6366f1" stroke-width="1"/>
-    <line x1="60" y1="62" x2="115" y2="42" stroke="#22d3ee" stroke-width="1"/>
-    <circle cx="20" cy="20" r="3" fill="#22d3ee"/>
-    <circle cx="75" cy="5" r="3" fill="#6366f1"/>
-    <circle cx="115" cy="42" r="3.5" fill="#22d3ee"/>
-    <circle cx="60" cy="62" r="3" fill="#a855f7"/>
   </g>
 </svg>
 '''

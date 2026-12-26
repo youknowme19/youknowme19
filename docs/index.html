@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SANDEEP (@youknowme19) — Interactive 3D &amp; Ghost Protocol Arcade</title>
+  <style>
+    :root {
+      --bg: #050510;
+      --panel: rgba(13, 15, 28, 0.82);
+      --border: rgba(99, 102, 241, 0.35);
+      --cyan: #22d3ee;
+      --magenta: #f43f5e;
+      --indigo: #6366f1;
+      --amber: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 20% 15%, rgba(99,102,241,0.18), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(244,63,94,0.14), transparent 45%),
+                  radial-gradient(circle at 50% 50%, rgba(34,211,238,0.08), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+    .container { width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 22px; }
+
+    /* Hero with 3D Low-Poly Mask + PFP */
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 200px 1fr auto;
+      gap: 22px;
+      align-items: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(99, 102, 241, 0.12);
+    }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+    .mask-wrap {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #maskCanvas { width: 190px; height: 190px; cursor: grab; }
+    .hero-info h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #22d3ee, #818cf8, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-info p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; line-height: 1.5; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+    }
+    .pfp-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .pfp-box img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2.5px solid var(--cyan);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.4);
+      object-fit: cover;
+    }
+    .pfp-box a {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-decoration: none;
+      font-family: ui-monospace, monospace;
+    }
+    .pfp-box a:hover { color: var(--cyan); }
+
+    /* Arcade Card */
+    .arcade {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    }
+    .hud {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(5, 6, 15, 0.8);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .hud-stats { display: flex; gap: 20px; flex-wrap: wrap; }
+    .stat-label { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.12em; }
+    .stat-val { font-size: 1.15rem; font-weight: 800; color: var(--cyan); }
+    .stat-val.hi { color: var(--amber); }
+    .controls-top { display: flex; gap: 8px; }
+    button {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      background: linear-gradient(135deg, rgba(99,102,241,0.22), rgba(34,211,238,0.16));
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.15s;
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 0 18px rgba(34,211,238,0.35); }
+    button:active { transform: translateY(1px); }
+
+    canvas#gameCanvas {
+      width: 100%;
+      max-width: 760px;
+      aspect-ratio: 19 / 13;
+      border-radius: 14px;
+      border: 1.5px solid rgba(34, 211, 238, 0.35);
+      background: #04050c;
+      box-shadow: 0 0 36px rgba(99, 102, 241, 0.18);
+      display: block;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      grid-template-rows: repeat(2, 46px);
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .dpad button { font-size: 1.1rem; padding: 0; }
+    .dpad .up { grid-column: 2; grid-row: 1; }
+    .dpad .left { grid-column: 1; grid-row: 2; }
+    .dpad .down { grid-column: 2; grid-row: 2; }
+    .dpad .right { grid-column: 3; grid-row: 2; }
+    .hint { color: var(--muted); font-size: 0.82rem; font-family: ui-monospace, monospace; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Interactive 3D Low-Poly Mask Hero -->
+    <section class="hero">
+      <div class="mask-wrap" title="Move your mouse — 3D low-poly mask tracks your cursor!">
+        <canvas id="maskCanvas" width="380" height="380"></canvas>
+      </div>
+      <div class="hero-info">
+        <h1>SANDEEP // GHOST PROTOCOL</h1>
+        <p>Move your cursor over the 3D low-poly mask above, then use <b>Arrow Keys</b> or <b>WASD</b> below to play the real-time 60fps Ghost Arcade.</p>
+        <div class="pills">
+          <span class="pill">60FPS CANVAS ENGINE</span>
+          <span class="pill">3D LOW-POLY CURSOR MESH</span>
+          <span class="pill">4 AI GHOSTS + HUNT MODE</span>
+        </div>
+      </div>
+      <div class="pfp-box">
+        <img src="pfp.jpg" alt="Sandeep PFP" />
+        <a href="https://github.com/youknowme19" target="_blank">@youknowme19 ↗</a>
+      </div>
+    </section>
+
+    <!-- 60FPS Playable Arcade -->
+    <section class="arcade">
+      <div class="hud">
+        <div class="hud-stats">
+          <div><div class="stat-label">SCORE</div><div class="stat-val" id="scoreEl">0000</div></div>
+          <div><div class="stat-label">HIGH</div><div class="stat-val hi" id="highEl">0000</div></div>
+          <div><div class="stat-label">LEVEL</div><div class="stat-val" id="lvlEl">01</div></div>
+          <div><div class="stat-label">LIVES</div><div class="stat-val" id="livesEl">💛💛💛</div></div>
+        </div>
+        <div class="controls-top">
+          <button id="soundBtn">🔊 SOUND: ON</button>
+          <button id="restartBtn">🔄 NEW GAME</button>
+        </div>
+      </div>
+
+      <canvas id="gameCanvas" width="760" height="520"></canvas>
+
+      <div class="dpad" aria-label="Touch Controls">
+        <button class="up" data-dir="UP">▲</button>
+        <button class="left" data-dir="LEFT">◀</button>
+        <button class="down" data-dir="DOWN">▼</button>
+        <button class="right" data-dir="RIGHT">▶</button>
+      </div>
+      <div class="hint">Controls: <b>W A S D</b> or <b>Arrow Keys</b> • Eat ⚡ Power Cores to hunt &amp; eat ghosts (+200)!</div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. METAMASK-STYLE 3D LOW-POLY CURSOR-TRACKING MASCOT
+    // =========================================================================
+    (function initLowPolyMask() {
+      const canvas = document.getElementById('maskCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+
+      // 3D vertices for a faceted low-poly cyber-fox/detective head
+      const verts = [
+        [ 0.0,  0.15,  1.05], // 0: nose tip
+        [ 0.0,  0.55,  0.72], // 1: chin
+        [-0.55, 0.22,  0.60], // 2: left cheek
+        [ 0.55, 0.22,  0.60], // 3: right cheek
+        [-0.78,-0.15,  0.22], // 4: left jaw outer
+        [ 0.78,-0.15,  0.22], // 5: right jaw outer
+        [-0.36,-0.25,  0.76], // 6: left brow inner
+        [ 0.36,-0.25,  0.76], // 7: right brow inner
+        [ 0.0, -0.35,  0.82], // 8: forehead center
+        [-0.85,-0.95, -0.05], // 9: left ear tip
+        [ 0.85,-0.95, -0.05], // 10: right ear tip
+        [-0.48,-0.58,  0.35], // 11: left ear inner
+        [ 0.48,-0.58,  0.35], // 12: right ear inner
+        [ 0.0, -0.68,  0.30], // 13: crown top
+        [-0.95, 0.05, -0.20], // 14: left back
+        [ 0.95, 0.05, -0.20], // 15: right back
+        [ 0.0,  0.0,  -0.65], // 16: back center
+      ];
+
+      // Faceted triangles [v0, v1, v2, baseRGB]
+      const faces = [
+        [0, 1, 2, [34, 211, 238]],   // snout left
+        [0, 3, 1, [14, 165, 233]],   // snout right
+        [0, 2, 6, [99, 102, 241]],   // left muzzle
+        [0, 7, 3, [79, 70, 229]],    // right muzzle
+        [0, 6, 8, [129, 140, 248]],  // bridge left
+        [0, 8, 7, [99, 102, 241]],   // bridge right
+        [2, 4, 6, [244, 63, 94]],    // left cheek highlight
+        [3, 7, 5, [225, 29, 72]],    // right cheek highlight
+        [1, 4, 2, [55, 48, 163]],    // left jaw
+        [1, 3, 5, [49, 46, 129]],    // right jaw
+        [6, 11, 8, [168, 85, 247]],  // left brow
+        [7, 8, 12, [147, 51, 234]],  // right brow
+        [8, 11, 13, [34, 211, 238]], // crown left
+        [8, 13, 12, [6, 182, 212]],  // crown right
+        [4, 9, 11, [244, 63, 94]],   // left ear outer
+        [4, 11, 6, [99, 102, 241]],  // left temple
+        [5, 12, 10, [225, 29, 72]],  // right ear outer
+        [5, 7, 12, [79, 70, 229]],   // right temple
+        [9, 14, 11, [190, 18, 60]],  // left ear back
+        [10, 12, 15, [159, 18, 57]], // right ear back
+        [4, 14, 9, [30, 27, 75]],    // left side
+        [5, 10, 15, [30, 27, 75]],   // right side
+      ];
+
+      let targetRx = 0, targetRy = 0;
+      let rx = 0, ry = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 420));
+        const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 320));
+        targetRy = dx * 0.65;
+        targetRx = -dy * 0.45;
+      });
+
+      function rotate(v, ax, ay) {
+        let [x, y, z] = v;
+        // Y rotation
+        const cy = Math.cos(ay), sy = Math.sin(ay);
+        let x1 = x * cy + z * sy;
+        let z1 = -x * sy + z * cy;
+        // X rotation
+        const cx = Math.cos(ax), sx = Math.sin(ax);
+        let y2 = y * cx - z1 * sx;
+        let z2 = y * sx + z1 * cx;
+        return [x1, y2, z2];
+      }
+
+      function frame(t) {
+        const idleY = Math.sin(t * 0.0015) * 0.08;
+        const idleX = Math.cos(t * 0.0012) * 0.04;
+        rx += (targetRx + idleX - rx) * 0.09;
+        ry += (targetRy + idleY - ry) * 0.09;
+
+        ctx.clearRect(0, 0, W, H);
+        const transformed = verts.map(v => rotate(v, rx, ry));
+
+        const projected = transformed.map(([x, y, z]) => {
+          const scale = 285 / (3.2 - z);
+          return [W / 2 + x * scale, H / 2 + 12 + y * scale, z];
+        });
+
+        // Sort back-to-front
+        const sorted = faces.map((f, idx) => {
+          const zAvg = (transformed[f[0]][2] + transformed[f[1]][2] + transformed[f[2]][2]) / 3;
+          return { f, zAvg, idx };
+        }).sort((a, b) => a.zAvg - b.zAvg);
+
+        for (const { f } of sorted) {
+          const [i0, i1, i2, col] = f;
+          const p0 = projected[i0], p1 = projected[i1], p2 = projected[i2];
+          // Face normal for lighting
+          const v0 = transformed[i0], v1 = transformed[i1], v2 = transformed[i2];
+          const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
+          const wx = v2[0] - v0[0], wy = v2[1] - v0[1], wz = v2[2] - v0[2];
+          const nx = uy * wz - uz * wy;
+          const ny = uz * wx - ux * wz;
+          const nz = ux * wy - uy * wx;
+          const len = Math.hypot(nx, ny, nz) || 1;
+          const light = Math.max(0.35, Math.min(1.25, (nx * 0.3 - ny * 0.5 + nz * 0.8) / len + 0.45));
+
+          const r = Math.min(255, Math.round(col[0] * light));
+          const g = Math.min(255, Math.round(col[1] * light));
+          const b = Math.min(255, Math.round(col[2] * light));
+
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.lineTo(p1[0], p1[1]);
+          ctx.lineTo(p2[0], p2[1]);
+          ctx.closePath();
+          ctx.fillStyle = `rgb(${r},${g},${b})`;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    // =========================================================================
+    // 2. REAL-TIME 60FPS GHOST PROTOCOL ARCADE
+    // =========================================================================
+    (function initArcade() {
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const TILE = 40;
+      const COLS = 19, ROWS = 13;
+
+      const BASE_MAP = [
+        "###################",
+        "#O.......#.......O#",
+        "#.##.###.#.###.##.#",
+        "#.................#",
+        "#.##.#.#####.#.##.#",
+        "#....#...#...#....#",
+        "####.### # ###.####",
+        "#....#       #....#",
+        "#.##.# ##### #.##.#",
+        "#.................#",
+        "#.##.###.#.###.##.#",
+        "#O.......#.......O#",
+        "###################",
+      ];
+
+      let soundOn = true;
+      let audioCtx = null;
+      function beep(freq, dur = 0.06, type = 'square') {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = type;
+          o.frequency.value = freq;
+          g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(); o.stop(audioCtx.currentTime + dur);
+        } catch {}
+      }
+
+      let map, score, highScore, level, lives, powerTimer, gameOver;
+      let player, ghosts, particles;
+      highScore = Number(localStorage.getItem('gp_high') || 0);
+
+      const DIRS = {
+        UP: [0, -1], DOWN: [0, 1], LEFT: [-1, 0], RIGHT: [1, 0], NONE: [0, 0]
+      };
+
+      function resetLevel(keepScore = false) {
+        map = BASE_MAP.map(r => r.split(''));
+        if (!keepScore) { score = 0; level = 1; lives = 3; gameOver = false; }
+        powerTimer = 0;
+        particles = [];
+        spawnEntities();
+        updateHUD();
+      }
+
+      function spawnEntities() {
+        player = { x: 9, y: 9, dx: 0, dy: 0, nextDx: 0, nextDy: 0, speed: 5.5, mouth: 0 };
+        ghosts = [
+          { name: 'Blinky',  x: 9, y: 7, dx: 1,  dy: 0, color: '#f43f5e', homeX: 9, homeY: 7, speed: 4.1 + level * 0.25 },
+          { name: 'Inky',    x: 8, y: 7, dx: -1, dy: 0, color: '#22d3ee', homeX: 8, homeY: 7, speed: 3.9 + level * 0.25 },
+          { name: 'Phantom', x: 10,y: 7, dx: 1,  dy: 0, color: '#a855f7', homeX: 10,homeY: 7, speed: 3.8 + level * 0.25 },
+          { name: 'Amber',   x: 9, y: 5, dx: -1, dy: 0, color: '#fb923c', homeX: 9, homeY: 5, speed: 3.6 + level * 0.25 },
+        ];
+      }
+
+      function isWall(cx, cy) {
+        if (cy < 0 || cy >= ROWS || cx < 0 || cx >= COLS) return true;
+        return map[cy][cx] === '#';
+      }
+
+      function spawnBurst(px, py, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 40 + Math.random() * 140;
+          particles.push({ x: px, y: py, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45, color });
+        }
+      }
+
+      function updateHUD() {
+        document.getElementById('scoreEl').textContent = String(score).padStart(4, '0');
+        document.getElementById('highEl').textContent = String(highScore).padStart(4, '0');
+        document.getElementById('lvlEl').textContent = String(level).padStart(2, '0');
+        document.getElementById('livesEl').textContent = '💛'.repeat(Math.max(0, lives)) || '💀';
+      }
+
+      function setDir(dirName) {
+        if (gameOver) return;
+        const [dx, dy] = DIRS[dirName];
+        player.nextDx = dx;
+        player.nextDy = dy;
+      }
+
+      window.addEventListener('keydown', (e) => {
+        const k = e.key.toLowerCase();
+        if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
+        if (k === 'arrowup' || k === 'w') setDir('UP');
+        else if (k === 'arrowdown' || k === 's') setDir('DOWN');
+        else if (k === 'arrowleft' || k === 'a') setDir('LEFT');
+        else if (k === 'arrowright' || k === 'd') setDir('RIGHT');
+        else if (k === 'r' && gameOver) resetLevel(false);
+      });
+
+      document.querySelectorAll('.dpad button').forEach(btn => {
+        btn.addEventListener('click', () => setDir(btn.dataset.dir));
+      });
+      document.getElementById('restartBtn').addEventListener('click', () => resetLevel(false));
+      document.getElementById('soundBtn').addEventListener('click', (e) => {
+        soundOn = !soundOn;
+        e.target.textContent = soundOn ? '🔊 SOUND: ON' : '🔇 SOUND: OFF';
+      });
+
+      function moveGridEntity(ent, dt, chooseNextFn) {
+        const step = ent.speed * dt;
+        const cx = Math.round(ent.x);
+        const cy = Math.round(ent.y);
+        const distToCenter = Math.hypot(ent.x - cx, ent.y - cy);
+
+        if (distToCenter <= step + 0.02) {
+          ent.x = cx;
+          ent.y = cy;
+          chooseNextFn(cx, cy);
+          if (isWall(cx + ent.dx, cy + ent.dy)) {
+            ent.dx = 0; ent.dy = 0;
+          }
+        }
+        ent.x += ent.dx * step;
+        ent.y += ent.dy * step;
+      }
+
+      let lastT = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
+
+        if (!gameOver) {
+          if (powerTimer > 0) powerTimer = Math.max(0, powerTimer - dt);
+          player.mouth += dt * 12;
+
+          // Immediate 180-degree reverse allowed
+          if (player.nextDx === -player.dx && player.nextDy === -player.dy && (player.dx !== 0 || player.dy !== 0)) {
+            player.dx = player.nextDx;
+            player.dy = player.nextDy;
+          }
+
+          moveGridEntity(player, dt, (cx, cy) => {
+            if ((player.nextDx !== 0 || player.nextDy !== 0) && !isWall(cx + player.nextDx, cy + player.nextDy)) {
+              player.dx = player.nextDx;
+              player.dy = player.nextDy;
+            }
+          });
+
+          // Eat pellets
+          const px = Math.round(player.x), py = Math.round(player.y);
+          if (py >= 0 && py < ROWS && px >= 0 && px < COLS) {
+            const tile = map[py][px];
+            if (tile === '.') {
+              map[py][px] = ' ';
+              score += 10;
+              beep(520, 0.04, 'sine');
+              spawnBurst(px * TILE + TILE / 2, py * TILE + TILE / 2, '#e2e8f0', 5);
+            } else if (tile === 'O') {
+              map[py][px] = ' ';
+              score += 50;
+              powerTimer = 7.5;
+              beep(880, 0.14, 'triangle');
+              spawnBurst(px * TILE + TILE / 2, py * TILE + TILE / 2, '#22d3ee', 18);
+            }
+            if (score > highScore) {
+              highScore = score;
+              localStorage.setItem('gp_high', highScore);
+            }
+          }
+
+          // Check level clear
+          const remaining = map.some(r => r.includes('.') || r.includes('O'));
+          if (!remaining) {
+            level += 1;
+            score += 300;
+            beep(1046, 0.25, 'triangle');
+            resetLevel(true);
+          }
+
+          // Move Ghosts
+          for (const g of ghosts) {
+            moveGridEntity(g, dt, (cx, cy) => {
+              const opts = [];
+              for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+                if (dx === -g.dx && dy === -g.dy) continue;
+                if (!isWall(cx + dx, cy + dy)) opts.push([dx, dy]);
+              }
+              if (opts.length === 0) {
+                if (!isWall(cx - g.dx, cy - g.dy)) opts.push([-g.dx, -g.dy]);
+                else return;
+              }
+              // Chase or flee
+              opts.sort((a, b) => {
+                const da = Math.hypot((cx + a[0]) - player.x, (cy + a[1]) - player.y);
+                const db = Math.hypot((cx + b[0]) - player.x, (cy + b[1]) - player.y);
+                return powerTimer > 0 ? db - da : da - db;
+              });
+              const pick = Math.random() < 0.78 ? opts[0] : opts[Math.floor(Math.random() * opts.length)];
+              g.dx = pick[0]; g.dy = pick[1];
+            });
+
+            // Collision
+            if (Math.hypot(g.x - player.x, g.y - player.y) < 0.65) {
+              if (powerTimer > 0) {
+                score += 200;
+                beep(740, 0.12, 'sawtooth');
+                spawnBurst(g.x * TILE + TILE / 2, g.y * TILE + TILE / 2, '#38bdf8', 20);
+                g.x = g.homeX; g.y = g.homeY;
+              } else {
+                lives -= 1;
+                beep(180, 0.25, 'sawtooth');
+                spawnBurst(player.x * TILE + TILE / 2, player.y * TILE + TILE / 2, '#f43f5e', 24);
+                if (lives <= 0) {
+                  gameOver = true;
+                } else {
+                  spawnEntities();
+                }
+                break;
+              }
+            }
+          }
+          updateHUD();
+        }
+
+        // Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        draw(now);
+        requestAnimationFrame(tick);
+      }
+
+      function draw(now) {
+        ctx.fillStyle = '#04050c';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Walls & Pellets
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const x = c * TILE, y = r * TILE;
+            const ch = map[r][c];
+            if (ch === '#') {
+              ctx.fillStyle = '#17153b';
+              ctx.strokeStyle = '#6366f1';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.roundRect(x + 3, y + 3, TILE - 6, TILE - 6, 7);
+              ctx.fill();
+              ctx.stroke();
+            } else if (ch === '.') {
+              ctx.fillStyle = '#e2e8f0';
+              ctx.beginPath();
+              ctx.arc(x + TILE / 2, y + TILE / 2, 3.2, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (ch === 'O') {
+              const pulse = 6.5 + Math.sin(now * 0.008) * 2.2;
+              ctx.fillStyle = '#22d3ee';
+              ctx.shadowColor = '#22d3ee';
+              ctx.shadowBlur = 12;
+              ctx.beginPath();
+              ctx.arc(x + TILE / 2, y + TILE / 2, pulse, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.shadowBlur = 0;
+            }
+          }
+        }
+
+        // Player
+        const px = player.x * TILE + TILE / 2;
+        const py = player.y * TILE + TILE / 2;
+        let angle = 0;
+        if (player.dx < 0) angle = Math.PI;
+        else if (player.dy < 0) angle = -Math.PI / 2;
+        else if (player.dy > 0) angle = Math.PI / 2;
+        const open = 0.25 + Math.abs(Math.sin(player.mouth)) * 0.45;
+
+        ctx.fillStyle = '#facc15';
+        ctx.shadowColor = '#facc15';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.arc(px, py, 14, angle + open, angle + Math.PI * 2 - open);
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Ghosts
+        for (const g of ghosts) {
+          const gx = g.x * TILE + TILE / 2;
+          const gy = g.y * TILE + TILE / 2;
+          const frightened = powerTimer > 0;
+          const flash = frightened && powerTimer < 2 && Math.floor(now / 150) % 2 === 0;
+          ctx.fillStyle = frightened ? (flash ? '#ffffff' : '#38bdf8') : g.color;
+          ctx.shadowColor = ctx.fillStyle;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(gx, gy - 2, 13, Math.PI, 0);
+          ctx.lineTo(gx + 13, gy + 12);
+          ctx.lineTo(gx + 6, gy + 7);
+          ctx.lineTo(gx, gy + 12);
+          ctx.lineTo(gx - 6, gy + 7);
+          ctx.lineTo(gx - 13, gy + 12);
+          ctx.closePath();
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          // Eyes
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(gx - 4.5, gy - 3, 3.5, 0, Math.PI * 2);
+          ctx.arc(gx + 4.5, gy - 3, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#05060b';
+          ctx.beginPath();
+          ctx.arc(gx - 4.5 + g.dx * 1.5, gy - 3 + g.dy * 1.5, 1.8, 0, Math.PI * 2);
+          ctx.arc(gx + 4.5 + g.dx * 1.5, gy - 3 + g.dy * 1.5, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Particles
+        for (const p of particles) {
+          ctx.globalAlpha = Math.max(0, p.life * 2);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+        }
+        ctx.globalAlpha = 1;
+
+        if (gameOver) {
+          ctx.fillStyle = 'rgba(4, 5, 12, 0.84)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#f43f5e';
+          ctx.font = '800 44px monospace';
+          ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 20);
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '700 20px monospace';
+          ctx.fillText(`FINAL SCORE: ${score}  •  HIGH: ${highScore}`, canvas.width / 2, canvas.height / 2 + 20);
+          ctx.fillStyle = '#22d3ee';
+          ctx.font = '600 15px monospace';
+          ctx.fillText('Press R or click NEW GAME to play again', canvas.width / 2, canvas.height / 2 + 58);
+        }
+      }
+
+      resetLevel(false);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
