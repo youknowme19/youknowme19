@@ -54,10 +54,10 @@ def build_ascii_group() -> tuple[str, float, float]:
         lines.append(
             f'<text x="0" y="{y * cell_h + 7.2:.1f}" clip-path="url(#ac{y})" '
             f'font-family="\'Geist Mono\', ui-monospace, Menlo, monospace" font-size="8.4" '
-            f'fill="#e2e8f0" xml:space="preserve">{html.escape(text)}</text>'
+            f'fill="#FDF0D5" xml:space="preserve">{html.escape(text)}</text>'
         )
         lines.append(
-            f'<rect x="0" y="{y * cell_h + 0.5:.1f}" width="5" height="7.5" fill="#22d3ee" opacity="0">'
+            f'<rect x="0" y="{y * cell_h + 0.5:.1f}" width="5" height="7.5" fill="#E63946" opacity="0">'
             f'<set attributeName="opacity" to="1" begin="{t0:.3f}s" end="{t1:.3f}s"/>'
             f'<animate attributeName="x" from="0" to="{len(text) * cell_w:.1f}" begin="{t0:.3f}s" dur="{row_dur:.3f}s" fill="freeze"/>'
             f'</rect>'

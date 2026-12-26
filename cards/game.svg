@@ -16,47 +16,47 @@
 @media (prefers-reduced-motion: reduce){.r,.f,.g,.p,.live,.nu,.ti{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
     <defs><clipPath id="sclip"><rect x="22" y="50" width="538.667" height="162" rx="10"/></clipPath></defs>
-    <rect width="582.667" height="236" rx="14" fill="#090b12" stroke="#1f273b" stroke-width="1.2"/>
+    <rect width="582.667" height="236" rx="14" fill="#003049" stroke="#1c5575" stroke-width="1.2"/>
     <g class="f" style="animation-delay:0.15s">
-      <circle cx="32" cy="29" r="4" fill="#f43f5e" class="live"/>
-      <text x="44" y="33" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1" fill="#7c88a1">ARCADE · BUG INVADERS (60FPS)</text>
-      <text x="542" y="33" text-anchor="end" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#22d3ee">PLAY SHOOTER</text>
-      <text class="nu" x="548" y="33" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#22d3ee">&#8599;</text>
+      <circle cx="32" cy="29" r="4" fill="#C1121F" class="live"/>
+      <text x="44" y="33" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1" fill="#A8DADC">ARCADE · BUG INVADERS (60FPS)</text>
+      <text x="542" y="33" text-anchor="end" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#669BBC">PLAY SHOOTER</text>
+      <text class="nu" x="548" y="33" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#669BBC">&#8599;</text>
     </g>
 
     <g clip-path="url(#sclip)">
-      <rect x="22" y="50" width="538.667" height="162" rx="10" fill="#04050a" stroke="#1f273b" stroke-width="1"/>
+      <rect x="22" y="50" width="538.667" height="162" rx="10" fill="#001d2d" stroke="#1c5575" stroke-width="1"/>
       <!-- Stars -->
-      <circle cx="80" cy="75" r="1.2" fill="#94a3b8"/><circle cx="210" cy="90" r="1" fill="#94a3b8"/>
-      <circle cx="340" cy="68" r="1.4" fill="#94a3b8"/><circle cx="480" cy="110" r="1.2" fill="#94a3b8"/>
-      <circle cx="150" cy="160" r="1" fill="#94a3b8"/><circle cx="410" cy="175" r="1.2" fill="#94a3b8"/>
+      <circle cx="80" cy="75" r="1.2" fill="#FDF0D5" opacity="0.7"/><circle cx="210" cy="90" r="1" fill="#A8DADC" opacity="0.7"/>
+      <circle cx="340" cy="68" r="1.4" fill="#FDF0D5" opacity="0.7"/><circle cx="480" cy="110" r="1.2" fill="#A8DADC" opacity="0.7"/>
+      <circle cx="150" cy="160" r="1" fill="#FDF0D5" opacity="0.7"/><circle cx="410" cy="175" r="1.2" fill="#A8DADC" opacity="0.7"/>
 
       <!-- Animated Bug Invaders Formation -->
       <g>
         <animateTransform attributeName="transform" type="translate" values="-30,0; 30,0; -30,0" dur="3.6s" repeatCount="indefinite"/>
-        <rect x="130" y="72" width="24" height="16" rx="4" fill="#f43f5e"/>
-        <rect x="185" y="72" width="24" height="16" rx="4" fill="#a855f7"/>
-        <rect x="240" y="72" width="24" height="16" rx="4" fill="#22d3ee"/>
-        <rect x="295" y="72" width="24" height="16" rx="4" fill="#facc15"/>
-        <rect x="350" y="72" width="24" height="16" rx="4" fill="#f43f5e"/>
-        <rect x="405" y="72" width="24" height="16" rx="4" fill="#a855f7"/>
+        <rect x="130" y="72" width="24" height="16" rx="4" fill="#C1121F"/>
+        <rect x="185" y="72" width="24" height="16" rx="4" fill="#E63946"/>
+        <rect x="240" y="72" width="24" height="16" rx="4" fill="#669BBC"/>
+        <rect x="295" y="72" width="24" height="16" rx="4" fill="#FDF0D5"/>
+        <rect x="350" y="72" width="24" height="16" rx="4" fill="#C1121F"/>
+        <rect x="405" y="72" width="24" height="16" rx="4" fill="#E63946"/>
 
-        <rect x="158" y="100" width="24" height="16" rx="4" fill="#22d3ee"/>
-        <rect x="213" y="100" width="24" height="16" rx="4" fill="#facc15"/>
-        <rect x="268" y="100" width="24" height="16" rx="4" fill="#f43f5e"/>
-        <rect x="323" y="100" width="24" height="16" rx="4" fill="#a855f7"/>
-        <rect x="378" y="100" width="24" height="16" rx="4" fill="#22d3ee"/>
+        <rect x="158" y="100" width="24" height="16" rx="4" fill="#669BBC"/>
+        <rect x="213" y="100" width="24" height="16" rx="4" fill="#FDF0D5"/>
+        <rect x="268" y="100" width="24" height="16" rx="4" fill="#C1121F"/>
+        <rect x="323" y="100" width="24" height="16" rx="4" fill="#E63946"/>
+        <rect x="378" y="100" width="24" height="16" rx="4" fill="#669BBC"/>
       </g>
 
       <!-- Shooting Laser Beam -->
-      <rect x="289" y="140" width="4" height="14" rx="2" fill="#22d3ee">
+      <rect x="289" y="140" width="4" height="14" rx="2" fill="#669BBC">
         <animate attributeName="y" values="175;65" dur="0.85s" repeatCount="indefinite"/>
       </rect>
 
       <!-- Cyber Ship -->
       <g>
         <animateTransform attributeName="transform" type="translate" values="200,188; 380,188; 200,188" dur="4.2s" repeatCount="indefinite"/>
-        <polygon points="0,-14 16,12 5,7 -5,7 -16,12" fill="#22d3ee"/>
+        <polygon points="0,-14 16,12 5,7 -5,7 -16,12" fill="#669BBC"/>
       </g>
     </g>
     </svg>

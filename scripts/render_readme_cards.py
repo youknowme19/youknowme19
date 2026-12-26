@@ -20,17 +20,17 @@ ICONS_DIR = ROOT / "icons"
 ASCII_PATH = ROOT / "cards" / "ascii-pfp.svg"
 PFP_PATH = ROOT / "assets" / "pfp.jpg"
 
-# Dark Obsidian + Neon Cyan/Violet Palette
-BG = "#090b12"
-SURFACE = "#111624"
-BORDER = "#1f273b"
-INK = "#f8fafc"
-INK_SOFT = "#cbd5e1"
-MUTED = "#7c88a1"
-CYAN = "#22d3ee"
-VIOLET = "#a855f7"
-ROSE = "#f43f5e"
-AMBER = "#facc15"
+# User Palette: Deep Navy (#003049), Warm Cream (#FDF0D5), Crimson (#C1121F / #E63946), Steel/Aqua (#669BBC / #A8DADC)
+BG = "#003049"
+SURFACE = "#083a55"
+BORDER = "#1c5575"
+INK = "#FDF0D5"
+INK_SOFT = "#F1FAEE"
+MUTED = "#A8DADC"
+CYAN = "#669BBC"
+VIOLET = "#E63946"
+ROSE = "#C1121F"
+AMBER = "#FDF0D5"
 
 W = 880
 BOTTOM = 12
@@ -142,10 +142,10 @@ def render_hero(data: dict) -> str:
 
     <!-- Right Terminal ASCII Portrait (1:1 aspect ratio, zero squishing) -->
     <g transform="translate(514, 18)"><g class="r" style="animation-delay:0.2s">
-      <rect width="344" height="276" rx="12" fill="#05070d" stroke="{BORDER}" stroke-width="1.2"/>
-      <circle cx="18" cy="15" r="4" fill="{ROSE}"/>
-      <circle cx="32" cy="15" r="4" fill="{AMBER}"/>
-      <circle cx="46" cy="15" r="4" fill="#22c55e"/>
+      <rect width="344" height="276" rx="12" fill="#001d2d" stroke="{BORDER}" stroke-width="1.2"/>
+      <circle cx="18" cy="15" r="4" fill="#E63946"/>
+      <circle cx="32" cy="15" r="4" fill="#FDF0D5"/>
+      <circle cx="46" cy="15" r="4" fill="#669BBC"/>
       <text x="172" y="18" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{MUTED}">pfp.jpg --ascii</text>
       <line x1="0" y1="28" x2="344" y2="28" stroke="{BORDER}" stroke-width="1"/>
       <g transform="translate(26, 36)">
@@ -200,7 +200,7 @@ def render_activity(data: dict) -> str:
         bh = max(5, int((m["count"] / max_c) * max_bh))
         x = bx0 + i * (bw + bgap)
         y = base_y - bh
-        col = CYAN if m["count"] == max_c else "#334155"
+        col = "#E63946" if m["count"] == max_c else "#457B9D"
         delay = 0.25 + i * 0.04
         bars.append(
             f'<rect class="g" style="animation-delay:{delay:.2f}s" x="{x}" y="{y}" width="{bw}" height="{bh}" rx="4" fill="{col}"/>'
@@ -230,7 +230,7 @@ def render_heatmap(data: dict) -> str:
     h = 186
     days = data.get("days", [])
     total = data.get("total", 0)
-    shades = ["#151b2b", "#164e63", "#0891b2", "#22d3ee", "#a855f7"]
+    shades = ["#07334b", "#457B9D", "#669BBC", "#A8DADC", "#E63946"]
 
     start_pad = 0
     if days:
@@ -276,11 +276,11 @@ def render_game_card() -> str:
     </g>
 
     <g clip-path="url(#sclip)">
-      <rect x="22" y="50" width="538.667" height="162" rx="10" fill="#04050a" stroke="{BORDER}" stroke-width="1"/>
+      <rect x="22" y="50" width="538.667" height="162" rx="10" fill="#001d2d" stroke="{BORDER}" stroke-width="1"/>
       <!-- Stars -->
-      <circle cx="80" cy="75" r="1.2" fill="#94a3b8"/><circle cx="210" cy="90" r="1" fill="#94a3b8"/>
-      <circle cx="340" cy="68" r="1.4" fill="#94a3b8"/><circle cx="480" cy="110" r="1.2" fill="#94a3b8"/>
-      <circle cx="150" cy="160" r="1" fill="#94a3b8"/><circle cx="410" cy="175" r="1.2" fill="#94a3b8"/>
+      <circle cx="80" cy="75" r="1.2" fill="#FDF0D5" opacity="0.7"/><circle cx="210" cy="90" r="1" fill="#A8DADC" opacity="0.7"/>
+      <circle cx="340" cy="68" r="1.4" fill="#FDF0D5" opacity="0.7"/><circle cx="480" cy="110" r="1.2" fill="#A8DADC" opacity="0.7"/>
+      <circle cx="150" cy="160" r="1" fill="#FDF0D5" opacity="0.7"/><circle cx="410" cy="175" r="1.2" fill="#A8DADC" opacity="0.7"/>
 
       <!-- Animated Bug Invaders Formation -->
       <g>

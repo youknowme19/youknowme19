@@ -6,20 +6,20 @@
   <title>BUG INVADERS — @youknowme19 60FPS Space Shooter</title>
   <style>
     :root {
-      --bg: #050509;
-      --panel: #0b0d16;
-      --border: #1e2436;
-      --cyan: #22d3ee;
-      --violet: #a855f7;
-      --rose: #f43f5e;
-      --amber: #facc15;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #002133;
+      --panel: #003049;
+      --border: #1c5575;
+      --cyan: #669BBC;
+      --violet: #E63946;
+      --rose: #C1121F;
+      --amber: #FDF0D5;
+      --text: #FDF0D5;
+      --muted: #A8DADC;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at 18% 15%, rgba(34,211,238,0.12), transparent 42%),
-                  radial-gradient(circle at 82% 85%, rgba(168,85,247,0.12), transparent 42%),
+      background: radial-gradient(circle at 18% 15%, rgba(102,155,188,0.18), transparent 45%),
+                  radial-gradient(circle at 82% 85%, rgba(193,18,31,0.14), transparent 45%),
                   var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
@@ -373,7 +373,7 @@
     }
 
     function draw(now) {
-      ctx.fillStyle = '#04050a';
+      ctx.fillStyle = '#001a28';
       ctx.fillRect(0, 0, W, H);
 
       for (const s of stars) {
