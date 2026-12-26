@@ -119,7 +119,7 @@ def render_hero(data: dict) -> str:
       <circle cx="72" cy="110" r="41" fill="none" stroke="url(#hg)" stroke-width="2.5"/>
       <image href="data:image/jpeg;base64,{pfp_b64}" x="34" y="72" width="76" height="76" preserveAspectRatio="xMidYMid slice" clip-path="url(#hp)"/>
       <text x="128" y="108" font-family="{SERIF}" font-size="60" fill="{INK}">Sandeep<tspan font-style="italic" fill="{CYAN}">.</tspan></text>
-      <text x="130" y="134" font-family="{MONO}" font-size="12.5" fill="{VIOLET}">@youknowme19 · 43+ repositories</text>
+      <text x="130" y="134" font-family="{MONO}" font-size="12.5" fill="{VIOLET}">@youknowme19 · 52 repositories</text>
     </g>
 
     <!-- Bio & Pills -->
@@ -324,7 +324,7 @@ def render_views_card(data: dict) -> str:
     <text x="24" y="104" font-family="{SERIF}" font-size="60" fill="{INK}">{views:,}</text>
     <line x1="24" y1="134" x2="{w - 24:.1f}" y2="134" stroke="{BORDER}" stroke-width="1"/>
     <text x="24" y="166" font-family="{MONO}" font-size="11" fill="{MUTED}">PUBLIC REPOS</text>
-    <text x="24" y="198" font-family="{SANS}" font-size="24" font-weight="600" fill="{VIOLET}">43+ shipped</text>
+    <text x="24" y="198" font-family="{SANS}" font-size="24" font-weight="600" fill="{VIOLET}">52 shipped</text>
     """
     return wrap_svg(w, h, body, ["serif", "sans-b", "mono"], "Profile Views & Repos", left=8)
 
