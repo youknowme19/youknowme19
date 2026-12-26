@@ -1,0 +1,60 @@
+name: Ghost Protocol Arcade
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'ghost:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Parse Move & Update Game
+        id: game
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          PLAYER: ${{ github.event.issue.user.login }}
+        run: |
+          ACTION="RENDER"
+          case "$ISSUE_TITLE" in
+            ghost:move:UP*) ACTION="UP" ;;
+            ghost:move:DOWN*) ACTION="DOWN" ;;
+            ghost:move:LEFT*) ACTION="LEFT" ;;
+            ghost:move:RIGHT*) ACTION="RIGHT" ;;
+            ghost:reset*) ACTION="RESET" ;;
+          esac
+          RESULT=$(python3 scripts/ghost_game.py --action "$ACTION" --player "$PLAYER")
+          echo "result=$RESULT" >> "$GITHUB_OUTPUT"
+
+      - name: Commit Updated Game State
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Ghost Protocol Bot"
+          git add assets/game_state.json assets/ghost-game.svg
+          git diff --quiet && git diff --staged --quiet || (git commit -m "arcade: update Ghost Protocol state [skip ci]" && git push)
+
+      - name: Reply & Close Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const result = `${{ steps.game.outputs.result }}`;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `🕹️ **Ghost Protocol** — ${result}\n\nCheck the [README](https://github.com/${context.repo.owner}/${context.repo.repo}#-ghost-protocol--live-arcade) to see the updated board!`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'completed'
+            });

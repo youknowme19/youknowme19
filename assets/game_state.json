@@ -1,0 +1,68 @@
+{
+  "board": [
+    "###############",
+    "#O....#.#....O#",
+    "#.##..#.#..##.#",
+    "#.............#",
+    "#.##.#   #.##.#",
+    "#....#...#....#",
+    "#.##..###..##.#",
+    "#O..... .....O#",
+    "###############"
+  ],
+  "player": [
+    7,
+    7
+  ],
+  "player_dir": "RIGHT",
+  "ghosts": [
+    {
+      "name": "BLINKY",
+      "color": "#ef4444",
+      "pos": [
+        4,
+        7
+      ],
+      "home": [
+        4,
+        7
+      ],
+      "dir": "LEFT"
+    },
+    {
+      "name": "INKY",
+      "color": "#22d3ee",
+      "pos": [
+        4,
+        6
+      ],
+      "home": [
+        4,
+        6
+      ],
+      "dir": "UP"
+    },
+    {
+      "name": "PHANTOM",
+      "color": "#a855f7",
+      "pos": [
+        4,
+        8
+      ],
+      "home": [
+        4,
+        8
+      ],
+      "dir": "RIGHT"
+    }
+  ],
+  "score": 0,
+  "high_score": 20,
+  "lives": 3,
+  "level": 1,
+  "power_turns": 0,
+  "moves": 0,
+  "last_player": "youknowme19",
+  "last_event": "Level 1 initialized \u2014 pick a direction below to play!",
+  "status": "PLAYING"
+}
