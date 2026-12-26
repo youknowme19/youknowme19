@@ -1,0 +1,28 @@
+name: Update Profile Bento Cards
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Fetch Contributions & Render Bento Cards
+        run: |
+          python3 scripts/fetch_contributions.py
+          python3 scripts/render_readme_cards.py
+
+      - name: Commit Updated Cards
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/contributions.json cards/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: refresh daily bento cards [skip ci]" && git push)
