@@ -130,14 +130,14 @@ def render_hero(data: dict) -> str:
     </g>
 
     <g transform="translate(34, 250)"><g class="r" style="animation-delay:0.38s">
-      <rect x="0" y="0" width="150" height="32" rx="8" fill="{SURFACE}" stroke="{BORDER}"/>
-      <text x="14" y="20" font-family="{MONO}" font-size="11.5" fill="{CYAN}">⚡ {total} commits/yr</text>
+      <rect x="0" y="0" width="144" height="32" rx="8" fill="{SURFACE}" stroke="{BORDER}"/>
+      <text x="12" y="20" font-family="{MONO}" font-size="11" fill="{CYAN}">⚡ {total} commits/yr</text>
 
-      <rect x="160" y="0" width="142" height="32" rx="8" fill="{SURFACE}" stroke="{BORDER}"/>
-      <text x="174" y="20" font-family="{MONO}" font-size="11.5" fill="{VIOLET}">🔥 {longest}d best streak</text>
+      <rect x="154" y="0" width="154" height="32" rx="8" fill="{SURFACE}" stroke="{BORDER}"/>
+      <text x="166" y="20" font-family="{MONO}" font-size="11" fill="{VIOLET}">🔥 {longest}d best streak</text>
 
-      <rect x="312" y="0" width="146" height="32" rx="8" fill="{SURFACE}" stroke="{BORDER}"/>
-      <text x="326" y="20" font-family="{MONO}" font-size="11.5" fill="{AMBER}">LC: sandy191020</text>
+      <rect x="318" y="0" width="142" height="32" rx="8" fill="{SURFACE}" stroke="{BORDER}"/>
+      <text x="330" y="20" font-family="{MONO}" font-size="11" fill="{AMBER}">LC: sandy191020</text>
     </g></g>
 
     <!-- Right Terminal ASCII Portrait (1:1 aspect ratio, zero squishing) -->
@@ -365,7 +365,7 @@ def render_techstack() -> str:
             f'<g class="ti" style="animation-delay:{delay:.3f}s">'
             f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="10" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1"/>'
             f'{icon_inner}'
-            f'<text x="{x + tw / 2}" y="{y + 56}" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="{INK_SOFT}">{escape(label)}</text>'
+            f'<text x="{x + tw / 2}" y="{y + 56}" text-anchor="middle" font-family="{MONO}" font-size="8.2" fill="{INK_SOFT}">{escape(label)}</text>'
             f'</g>'
         )
 

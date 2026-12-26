@@ -46,14 +46,14 @@
     </g>
 
     <g transform="translate(34, 250)"><g class="r" style="animation-delay:0.38s">
-      <rect x="0" y="0" width="150" height="32" rx="8" fill="#111624" stroke="#1f273b"/>
-      <text x="14" y="20" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#22d3ee">⚡ 999 commits/yr</text>
+      <rect x="0" y="0" width="144" height="32" rx="8" fill="#111624" stroke="#1f273b"/>
+      <text x="12" y="20" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#22d3ee">⚡ 999 commits/yr</text>
 
-      <rect x="160" y="0" width="142" height="32" rx="8" fill="#111624" stroke="#1f273b"/>
-      <text x="174" y="20" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#a855f7">🔥 66d best streak</text>
+      <rect x="154" y="0" width="154" height="32" rx="8" fill="#111624" stroke="#1f273b"/>
+      <text x="166" y="20" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#a855f7">🔥 66d best streak</text>
 
-      <rect x="312" y="0" width="146" height="32" rx="8" fill="#111624" stroke="#1f273b"/>
-      <text x="326" y="20" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#facc15">LC: sandy191020</text>
+      <rect x="318" y="0" width="142" height="32" rx="8" fill="#111624" stroke="#1f273b"/>
+      <text x="330" y="20" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#facc15">LC: sandy191020</text>
     </g></g>
 
     <!-- Right Terminal ASCII Portrait (1:1 aspect ratio, zero squishing) -->
